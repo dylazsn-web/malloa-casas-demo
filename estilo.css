@@ -301,3 +301,9 @@ footer{background:#000;color:#fff;padding:56px 0 96px;border-top:1px solid #333;
 @media(max-width:699px){.portada:after{background:linear-gradient(180deg,#000c,#0006 26%,transparent 40%,transparent 66%,#000d 92%)}}
 
 .tira figure>.ilus{top:10px;bottom:auto;border-radius:6px}
+
+/* aviso mientras la página espera */
+.desliza{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;background:#fff;color:#000;font-weight:600;font-size:13.5px;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px #0006}
+.desliza[hidden]{display:none}
+.desliza b{display:inline-block;margin-left:6px;animation:baja 1s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(4px)}}
