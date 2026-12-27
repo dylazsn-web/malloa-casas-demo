@@ -10,8 +10,52 @@ function contar(el,a,b){
 }
 
 
+/* primero la portada: el resto de las imágenes se pide cuando la página ya cargó */
+var cargada=document.readyState==='complete';
+function alCargar(f){if(cargada)f();else addEventListener('load',f)}
+function ponerFoto(img,u){if(cargada)img.src=u;else img.dataset.src=u}
+alCargar(function(){
+  cargada=true;document.documentElement.classList.add('cargada');
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-src]'),function(i){i.src=i.dataset.src;i.removeAttribute('data-src')});
+});
+
+/* la animación son 40 fotos dibujadas en un lienzo, con los mismos controles que un video */
+function secuencia(lienzo){
+  var N=40,DUR=2,fotos=[],t=0,raf=0,corre=false,oyen={},pincel=lienzo.getContext('2d');
+  function emitir(n){(oyen[n]||[]).forEach(function(f){f()})}
+  function pintar(i){var m=fotos[i];if(!m||!m.complete||!m.naturalWidth)return false;pincel.drawImage(m,0,0,lienzo.width,lienzo.height);return true}
+  function pedir(){
+    if(fotos.length)return;
+    for(var i=0;i<N;i++){var m=new Image();m.src='img/armado/'+(i<10?'0':'')+i+'.jpg';fotos.push(m)}
+  }
+  alCargar(function(){
+    if(window.IntersectionObserver)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();pedir()}},{rootMargin:'150% 0px'}).observe(lienzo);
+    else pedir();
+  });
+  return {
+    duration:DUR,readyState:1,
+    get currentTime(){return t},
+    set currentTime(v){t=v;if(!pintar(Math.round(v/DUR*(N-1))))pincel.clearRect(0,0,lienzo.width,lienzo.height)},
+    get paused(){return !corre},get ended(){return t>=DUR},
+    addEventListener:function(n,f){(oyen[n]=oyen[n]||[]).push(f)},
+    querySelector:function(){return{addEventListener:function(){}}},
+    pause:function(){corre=false;cancelAnimationFrame(raf)},
+    play:function(){
+      pedir();cancelAnimationFrame(raf);corre=true;t=0;var antes=null;
+      function paso(ahora){
+        if(!corre)return;
+        var dt=antes===null?0:Math.min((ahora-antes)/1000,.25);antes=ahora;
+        var sig=Math.min(t+dt,DUR);
+        if(pintar(Math.min(N-1,Math.floor(sig/DUR*N))))t=sig; /* si la foto no ha llegado, espera */
+        if(t>=DUR){corre=false;emitir('ended');return}
+        raf=requestAnimationFrame(paso);
+      }
+      raf=requestAnimationFrame(paso);emitir('play');
+    }
+  };
+}
 /* el armado: se reproduce una vez al llegar y se queda en el final */
-var video=$('#video'),cine=$('#cine'),pasos=$$('#pasos li'),auto=null;
+var video=secuencia($('#video')),cine=$('#cine'),pasos=$$('#pasos li'),auto=null;
 var CORTES=[0,.02,.18,.30,.38,.58,.77,.97];
 function marcar(t){
   var p=0;CORTES.forEach(function(v,n){if(t>=v)p=n});
@@ -114,7 +158,7 @@ function texto(){return M[E.modelo].m+', kit '+(E.kit==='basico'?'básico':'comp
 var turno=0;
 function cambiarFoto(){
   var hayNoche=E.kit==='completo'&&E.forro==='tinglado';$('#luz').hidden=!hayNoche;
-  if(!hayNoche&&E.noche){E.noche=false;$('#luz').textContent='☾ Ver de noche'}
+  if(!hayNoche&&E.noche){E.noche=false;$('#luz').setAttribute('aria-pressed','false');$('#luz').textContent='☾ Ver de noche'}
   var yo=++turno,m=new Image(),src=foto();
   m.onload=function(){if(yo!==turno)return;
     var a=$('#marco img.ya'),b=a.id==='va'?$('#vb'):$('#va');
@@ -123,7 +167,7 @@ function cambiarFoto(){
 }
 /* planos según sus afiches (planos.py) */
 function plano(){
-  $('#plano').innerHTML='<img src="img/plano-'+M[E.modelo].n+'.jpg" alt="Plano de la casa de '+M[E.modelo].m+'">';
+  $('#plano').innerHTML='<img '+(cargada?'src':'data-src')+'="img/plano-'+M[E.modelo].n+'.jpg" alt="Plano de la casa de '+M[E.modelo].m+'">';
 }
 function actualizar(que){
   var m=M[E.modelo],v=valor();
@@ -148,7 +192,7 @@ plano();actualizar();
 function ficha(){
   var m=M[E.modelo];
   var r=$('#fmodelo input[value="'+E.modelo+'"]');if(r)r.checked=true;
-  $('#fimg').src=foto();
+  ponerFoto($('#fimg'),foto());
   var filas=[['Modelo',m.m],['Kit',E.kit==='basico'?'Básico':'Completo'],['Forro',E.forro==='media'?'Media luna':'Tinglado'],['Valor sin despacho',plata(valor())]];
   var d=$('#datos');d.textContent='';
   filas.forEach(function(f){var v=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=f[0];b.textContent=f[1];v.appendChild(a);v.appendChild(b);d.appendChild(v)});

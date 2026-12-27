@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="img/portada-vertical.jpg" media="(max-width:699px)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=46">
+<link rel="stylesheet" href="estilo.css?v=49">
 </head>
 <body>
 <div class="aviso">Demo hecha por Dylan para mostrarle la idea. No es la página oficial.</div>
@@ -22,7 +22,7 @@
 </nav>
 
 <header class="portada" id="inicio">
-  <picture><source media="(max-width:699px)" srcset="img/portada-vertical.jpg"><img id="fondo" src="img/portada-ancha.jpg" alt="Casa de 72 metros decorada, imagen ilustrativa"></picture>
+  <picture><source media="(max-width:699px)" srcset="img/portada-vertical.jpg"><img fetchpriority="high" id="fondo" src="img/portada-ancha.jpg" alt="Casa de 72 metros decorada, imagen ilustrativa"></picture>
   <span class="ilus">Imagen ilustrativa · casa de 72 m²</span>
   <div class="w lema">
     <h1>Imagine llegar y que sea su casa</h1>
@@ -34,7 +34,7 @@
 
 <section class="suya" id="suya">
   <h2 class="t w">Ideas para decorar su casa</h2>
-  <div class="carrusel" id="carrusel"><div class="tira" id="tira"><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-noche-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-lujo-42.jpg" width="1536" height="1024" alt="Casa de 42 metros decorada, imagen ilustrativa"><figcaption><div><b>42 m²</b><span>2 dormitorios · 1 baño · kit completo $3.600.000</span></div><a href="#modelos" data-ir="0">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-vida-72.jpg" width="1536" height="1024" alt="Casa de 72 metros decorada, imagen ilustrativa"><figcaption><div><b>72 m²</b><span>4 dormitorios · 2 baños · kit completo $6.000.000</span></div><a href="#modelos" data-ir="2">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-noche-42.jpg" width="1536" height="1024" alt="Casa de 42 metros decorada, imagen ilustrativa"><figcaption><div><b>42 m²</b><span>2 dormitorios · 1 baño · kit completo $3.600.000</span></div><a href="#modelos" data-ir="0">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-lujo-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" src="img/c-vida-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure></div><button type="button" class="flecha izq" id="antes" aria-label="Casa anterior">‹</button><button type="button" class="flecha der" id="sigue" aria-label="Casa siguiente">›</button></div>
+  <div class="carrusel" id="carrusel"><div class="tira" id="tira"><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-noche-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-lujo-42.jpg" width="1536" height="1024" alt="Casa de 42 metros decorada, imagen ilustrativa"><figcaption><div><b>42 m²</b><span>2 dormitorios · 1 baño · kit completo $3.600.000</span></div><a href="#modelos" data-ir="0">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-vida-72.jpg" width="1536" height="1024" alt="Casa de 72 metros decorada, imagen ilustrativa"><figcaption><div><b>72 m²</b><span>4 dormitorios · 2 baños · kit completo $6.000.000</span></div><a href="#modelos" data-ir="2">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-noche-42.jpg" width="1536" height="1024" alt="Casa de 42 metros decorada, imagen ilustrativa"><figcaption><div><b>42 m²</b><span>2 dormitorios · 1 baño · kit completo $3.600.000</span></div><a href="#modelos" data-ir="0">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-lujo-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure><figure><span class="ilus">Imagen ilustrativa</span><img loading="lazy" data-src="img/c-vida-54.jpg" width="1536" height="1024" alt="Casa de 54 metros decorada, imagen ilustrativa"><figcaption><div><b>54 m²</b><span>3 dormitorios · 1 baño · kit completo $4.500.000</span></div><a href="#modelos" data-ir="1">Ver modelo</a></figcaption></figure></div><button type="button" class="flecha izq" id="antes" aria-label="Casa anterior">‹</button><button type="button" class="flecha der" id="sigue" aria-label="Casa siguiente">›</button></div>
   <p class="nota w">Usted compra la casa. La pintura, los muebles, la piscina, el jardín y todo lo demás son ideas y no vienen incluidos.</p>
 </section>
 
@@ -48,8 +48,8 @@
     </div>
     <div class="cine" id="cine">
       <span class="desliza" id="desliza" hidden>Deslice para armar la casa <b>↓</b></span>
-      <video id="video" muted playsinline preload="auto" poster="img/terreno.jpg" aria-label="Animación de la casa armándose, imagen ilustrativa"><source src="img/armado.mp4" type="video/mp4"></video>
-      <img id="noche" src="img/54-completo-tinglado-noche.jpg" loading="lazy" alt="La misma casa de noche con las luces encendidas">
+      <canvas id="video" width="800" height="600" role="img" aria-label="Animación de la casa armándose, imagen ilustrativa"></canvas>
+      <img id="noche" data-src="img/54-completo-tinglado-noche.jpg" loading="lazy" alt="La misma casa de noche con las luces encendidas">
       <div class="controles"><button type="button" id="otra">↻ Ver otra vez</button><button type="button" id="dn" aria-pressed="false">☾ De noche</button></div>
       <span class="ilus">Imagen ilustrativa</span>
     </div>
@@ -59,22 +59,22 @@
 <section class="modelos" id="modelos">
   <div class="w">
     <h2 class="t">Elija su casa</h2>
-    <div class="pest" data-k="modelo">
+    <div class="conf">
+      <div class="vista">
+        <div class="marco" id="marco">
+          <img id="va" class="ya" data-src="img/54-completo-tinglado-dia.jpg" loading="lazy" alt="Vista de la casa elegida, imagen ilustrativa">
+          <img id="vb" data-src="img/54-completo-tinglado-dia.jpg" loading="lazy" alt="">
+          <button type="button" class="luz" id="luz" aria-pressed="false">☾ Ver de noche</button>
+          <span class="ilus">Imagen ilustrativa</span>
+        </div>
+      </div>
+      <div class="opciones">
+        <div class="pest" data-k="modelo">
       <button type="button" data-v="0"><b>42 m²</b><small>2 dorm · 1 baño</small></button>
       <button type="button" data-v="1" class="on"><b>54 m²</b><small>3 dorm · 1 baño</small></button>
       <button type="button" data-v="2"><b>72 m²</b><small>4 dorm · 2 baños</small></button>
     </div>
-    <div class="conf">
-      <div class="vista">
-        <div class="marco" id="marco">
-          <img id="va" class="ya" src="img/54-completo-tinglado-dia.jpg" loading="lazy" alt="Vista de la casa elegida, imagen ilustrativa">
-          <img id="vb" src="img/54-completo-tinglado-dia.jpg" loading="lazy" alt="">
-          <button type="button" class="luz" id="luz" aria-pressed="false">☾ Ver de noche</button>
-          <span class="ilus">Imagen ilustrativa</span>
-        </div>
-        <div class="precio"><div><small id="desc">54 m² · completo · tinglado</small><output id="total" aria-live="polite">$4.500.000</output><small>Sin el despacho</small></div><a class="btn" href="#cotizar">La quiero</a></div>
-      </div>
-      <div class="opciones">
+        <div class="plano" id="plano"></div>
         <div class="seg" data-k="kit">
           <button type="button" data-v="completo" class="on"><b>Kit completo</b><small>Con ventanas y puertas</small></button>
           <button type="button" data-v="basico"><b>Kit básico</b><small id="ahorro">Ahorra $800.000</small></button>
@@ -83,7 +83,7 @@
           <button type="button" data-v="tinglado" class="on"><b>Tinglado</b><small>Incluido</small></button>
           <button type="button" data-v="media"><b>Media luna</b><small id="extra">+ $500.000</small></button>
         </div>
-        <details open><summary>Plano</summary><div class="plano" id="plano"></div></details>
+        <div class="precio"><div><small id="desc">54 m² · completo · tinglado</small><output id="total" aria-live="polite">$4.500.000</output><small>Sin el despacho</small></div><a class="btn" href="#cotizar">La quiero</a></div>
         <details><summary>Qué llega en el kit</summary>
           <ul class="lista" id="lista">
             <li>Paneles exteriores forrados, tabiquería 2x3 y papel fieltro</li>
@@ -106,21 +106,21 @@
 <section class="reales" id="casas">
   <div class="w">
     <header><div><h2 class="t">Casas ya armadas</h2><p>Fotos reales, tomadas de su ficha de Google.</p></div><a class="boton-casas" href="#cotizar">Quiero la mía</a></header>
-    <div class="mosaico"><figure><img src="img/foto-01.jpg" alt="Casa de pino teñido con corredor, foto de la ficha de Google" loading="lazy"><figcaption>Con corredor y forro teñido</figcaption></figure><figure><img src="img/foto-02.jpg" alt="Casa de pino natural recién armada, con corredor, foto de la ficha de Google" loading="lazy"><figcaption>Recién armada, en pino natural</figcaption></figure><figure><img src="img/foto-03.jpg" alt="Casa de pino de dos alas con ventanales, foto de la ficha de Google" loading="lazy"><figcaption>Dos alas y ventanales</figcaption></figure></div>
+    <div class="mosaico"><figure><img data-src="img/foto-01.jpg" alt="Casa de pino teñido con corredor, foto de la ficha de Google" loading="lazy"><figcaption>Con corredor y forro teñido</figcaption></figure><figure><img data-src="img/foto-02.jpg" alt="Casa de pino natural recién armada, con corredor, foto de la ficha de Google" loading="lazy"><figcaption>Recién armada, en pino natural</figcaption></figure><figure><img data-src="img/foto-03.jpg" alt="Casa de pino de dos alas con ventanales, foto de la ficha de Google" loading="lazy"><figcaption>Dos alas y ventanales</figcaption></figure></div>
     <h3 class="sub">Del patio a su terreno</h3>
-    <div class="trabajo"><figure><img src="img/foto-04.jpg" alt="Camión cargado en el patio de MC Casas Prefabricadas, foto de la ficha de Google" loading="lazy"><figcaption>El patio en Malloa</figcaption></figure><figure><img src="img/foto-05.jpg" alt="Estructura de madera de una casa, foto de la ficha de Google" loading="lazy"><figcaption>La estructura</figcaption></figure><figure><img src="img/foto-06.jpg" alt="Casa a medio armar, foto de la ficha de Google" loading="lazy"><figcaption>En pleno armado</figcaption></figure><figure><img src="img/foto-07.jpg" alt="Camión con paneles de madera, foto de la ficha de Google" loading="lazy"><figcaption>Kit cargado</figcaption></figure></div>
+    <div class="trabajo"><figure><img data-src="img/foto-04.jpg" alt="Camión cargado en el patio de MC Casas Prefabricadas, foto de la ficha de Google" loading="lazy"><figcaption>El patio en Malloa</figcaption></figure><figure><img data-src="img/foto-05.jpg" alt="Estructura de madera de una casa, foto de la ficha de Google" loading="lazy"><figcaption>La estructura</figcaption></figure><figure><img data-src="img/foto-06.jpg" alt="Casa a medio armar, foto de la ficha de Google" loading="lazy"><figcaption>En pleno armado</figcaption></figure><figure><img data-src="img/foto-07.jpg" alt="Camión con paneles de madera, foto de la ficha de Google" loading="lazy"><figcaption>Kit cargado</figcaption></figure></div>
   </div>
 </section>
 
 <section class="compra w" id="pasos-compra">
   <h2 class="t">Nuestro proceso y servicio</h2>
   <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true"><i>1</i><span>Cotice</span></button><button type="button" role="tab" aria-selected="false"><i>2</i><span>Confirme</span></button><button type="button" role="tab" aria-selected="false"><i>3</i><span>Terreno</span></button><button type="button" role="tab" aria-selected="false"><i>4</i><span>Despacho</span></button><button type="button" role="tab" aria-selected="false"><i>5</i><span>Armado</span></button></div>
-  <div class="laminas" id="laminas"><article class="lamina ya"><div class="texto"><small>Paso 1 de 5 </small><h3>Elija su casa desde el celular</h3><p>Elija el modelo, el kit y el forro en esta página.</p><p>Envíe la cotización por WhatsApp, ya escrita.</p></div><figure><img src="img/foto-08.jpg" alt="Pareja revisando su celular en la cocina, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 2 de 5 <em class="ej">Ejemplo</em></small><h3>Revisamos su caso con usted</h3><p>Le respondemos con el precio, el despacho según la distancia y la fecha.</p><p>Vemos juntos el plano y resolvemos sus dudas.</p></div><figure><img src="img/foto-09.jpg" alt="Dos personas revisando planos dentro de una casa de madera, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 3 de 5 <em class="ej">Ejemplo</em></small><h3>Deje listo el lugar</h3><p>Nivele el terreno y prepare la base: poyos o radier.</p><p>Consulte el permiso en la Dirección de Obras de su comuna.</p></div><figure><img src="img/foto-10.jpg" alt="Terreno cercado en el campo, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 4 de 5 <em class="ej">Ejemplo</em></small><h3>El kit llega a su terreno</h3><p>Paneles, cerchas y zinc viajan juntos.</p><p>El despacho se cobra según la distancia.</p></div><figure><img src="img/foto-07.jpg" alt="Camión cargado con el kit de madera, foto de la ficha de Google" loading="lazy"><figcaption class="ilus">Foto de su ficha de Google</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 5 de 5 <em class="ej">Ejemplo</em></small><h3>Su casa toma forma</h3><p>Primero los paneles, después las cerchas y el techo.</p><p>El kit completo trae puertas y ventanas. El armado no va en el precio: consúltelo.</p></div><figure><img src="img/foto-11.jpg" alt="Dos maestros armando los paneles de una casa, foto de la ficha de Google" loading="lazy"><figcaption class="ilus">Foto de su ficha de Google</figcaption></figure></article></div>
+  <div class="laminas" id="laminas"><article class="lamina ya"><div class="texto"><small>Paso 1 de 5 </small><h3>Elija su casa desde el celular</h3><p>Elija el modelo, el kit y el forro en esta página.</p><p>Envíe la cotización por WhatsApp, ya escrita.</p></div><figure><img data-src="img/foto-08.jpg" alt="Pareja revisando su celular en la cocina, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 2 de 5 <em class="ej">Ejemplo</em></small><h3>Revisamos su caso con usted</h3><p>Le respondemos con el precio, el despacho según la distancia y la fecha.</p><p>Vemos juntos el plano y resolvemos sus dudas.</p></div><figure><img data-src="img/foto-09.jpg" alt="Dos personas revisando planos dentro de una casa de madera, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 3 de 5 <em class="ej">Ejemplo</em></small><h3>Deje listo el lugar</h3><p>Nivele el terreno y prepare la base: poyos o radier.</p><p>Consulte el permiso en la Dirección de Obras de su comuna.</p></div><figure><img data-src="img/foto-10.jpg" alt="Terreno cercado en el campo, foto referencial" loading="lazy"><figcaption class="ilus">Foto referencial</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 4 de 5 <em class="ej">Ejemplo</em></small><h3>El kit llega a su terreno</h3><p>Paneles, cerchas y zinc viajan juntos.</p><p>El despacho se cobra según la distancia.</p></div><figure><img data-src="img/foto-07.jpg" alt="Camión cargado con el kit de madera, foto de la ficha de Google" loading="lazy"><figcaption class="ilus">Foto de su ficha de Google</figcaption></figure></article><article class="lamina"><div class="texto"><small>Paso 5 de 5 <em class="ej">Ejemplo</em></small><h3>Su casa toma forma</h3><p>Primero los paneles, después las cerchas y el techo.</p><p>El kit completo trae puertas y ventanas. El armado no va en el precio: consúltelo.</p></div><figure><img data-src="img/foto-11.jpg" alt="Dos maestros armando los paneles de una casa, foto de la ficha de Google" loading="lazy"><figcaption class="ilus">Foto de su ficha de Google</figcaption></figure></article></div>
   <div class="flechas"><button type="button" id="p-antes" aria-label="Paso anterior">‹</button><button type="button" id="p-sigue" aria-label="Paso siguiente">›</button></div>
 </section>
 
 <section class="equipo" id="equipo">
-  <img src="img/foto-12.jpg" alt="Equipo revisando un plano, foto referencial" id="eq">
+  <img data-src="img/foto-12.jpg" alt="Equipo revisando un plano, foto referencial" id="eq">
   <span class="ilus">Foto referencial · aquí va su equipo</span>
   <div class="sobre"><div class="w"><h2>Casas de pino desde Malloa</h2><p>Estamos en Malloa 301. Kits de casas en pino, de pensados para un montaje fácil y rápido.</p></div></div>
 </section>
@@ -154,7 +154,7 @@
     <p class="resumen">Elija, deje su nombre y la cotización le llega escrita a la empresa por WhatsApp.</p>
     <div class="hoja">
       <aside class="ficha">
-        <img id="fimg" src="img/54-completo-tinglado-dia.jpg" alt="Casa elegida, imagen ilustrativa">
+        <img id="fimg" data-src="img/54-completo-tinglado-dia.jpg" alt="Casa elegida, imagen ilustrativa">
         <div class="datos" id="datos"></div>
         <a class="cambiar" href="#modelos">Cambiar kit o forro</a>
       </aside>
@@ -194,6 +194,6 @@
 </footer>
 
 <div class="barra" id="barra"><div><small id="bdesc">54 m² completo</small><b id="bprecio">$4.500.000</b></div><a class="btn" href="#cotizar">Cotizar</a></div>
-<script src="app.js?v=46"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>

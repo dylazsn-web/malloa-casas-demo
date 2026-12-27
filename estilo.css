@@ -50,7 +50,7 @@ h1,h2,h3,.t{font-weight:700;line-height:1.22;letter-spacing:-.015em;text-wrap:ba
 #pasos{list-style:none;height:26px;overflow:hidden;margin-bottom:16px;font-size:15px;font-weight:600}
 #pasos li{display:none}#pasos li.ya{display:block}
 .cine{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#222;width:100%;max-width:460px;justify-self:center}
-.cine video,.cine>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:50% 62%}
+.cine canvas,.cine>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:50% 62%}
 .cine>img{opacity:0;pointer-events:none}
 .cine .ilus{top:8px;bottom:auto}
 .controles{position:absolute;right:8px;bottom:8px;z-index:2;opacity:0;visibility:hidden;transition:opacity .4s}
@@ -307,3 +307,15 @@ footer{background:#000;color:#fff;padding:56px 0 96px;border-top:1px solid #333;
 .desliza[hidden]{display:none}
 .desliza b{display:inline-block;margin-left:6px;animation:baja 1s ease-in-out infinite}
 @keyframes baja{50%{transform:translateY(4px)}}
+
+/* lienzo del armado: nunca queda negro */
+.cargada .cine canvas{background:url(img/terreno.jpg) center/cover}
+/* configurador: metros y plano a la vista, botones más chicos */
+.opciones .pest{margin-bottom:8px}
+.opciones .pest button{padding:6px 4px}.opciones .pest b{font-size:19px}
+.opciones .plano{padding:0 0 10px}
+.opciones .plano img{display:block;width:100%;height:clamp(180px,30svh,300px);object-fit:contain}
+.opciones .seg{margin-bottom:6px;gap:6px}
+.opciones .seg button{padding:6px 4px;line-height:1.3}.opciones .seg b{font-size:13.5px}.opciones .seg small{font-size:10.5px}
+.opciones .precio{margin:8px 0 10px}
+@media(min-width:960px){.opciones .plano img{height:260px}}
