@@ -21,12 +21,12 @@ alCargar(function(){
 
 /* la animación son 40 fotos dibujadas en un lienzo, con los mismos controles que un video */
 function secuencia(lienzo){
-  var N=40,DUR=2,fotos=[],t=0,raf=0,corre=false,oyen={},pincel=lienzo.getContext('2d');
+  var N=60,DUR=2,fotos=[],t=0,raf=0,corre=false,oyen={},pincel=lienzo.getContext('2d');
   function emitir(n){(oyen[n]||[]).forEach(function(f){f()})}
   function pintar(i){var m=fotos[i];if(!m||!m.complete||!m.naturalWidth)return false;pincel.drawImage(m,0,0,lienzo.width,lienzo.height);return true}
   function pedir(){
     if(fotos.length)return;
-    for(var i=0;i<N;i++){var m=new Image();m.src='img/armado/'+(i<10?'0':'')+i+'.jpg';fotos.push(m)}
+    for(var i=0;i<N;i++){var m=new Image();m.src='img/bloques/'+(i<10?'0':'')+i+'.jpg';fotos.push(m)}
   }
   alCargar(function(){
     if(window.IntersectionObserver)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();pedir()}},{rootMargin:'150% 0px'}).observe(lienzo);
@@ -41,12 +41,16 @@ function secuencia(lienzo){
     querySelector:function(){return{addEventListener:function(){}}},
     pause:function(){corre=false;cancelAnimationFrame(raf)},
     play:function(){
-      pedir();cancelAnimationFrame(raf);corre=true;t=0;var antes=null;
+      pedir();cancelAnimationFrame(raf);corre=true;t=0;var pedido=null,inicio=null;
       function paso(ahora){
         if(!corre)return;
-        var dt=antes===null?0:Math.min((ahora-antes)/1000,.25);antes=ahora;
-        var sig=Math.min(t+dt,DUR);
-        if(pintar(Math.min(N-1,Math.floor(sig/DUR*N))))t=sig; /* si la foto no ha llegado, espera */
+        if(pedido===null)pedido=ahora;
+        if(inicio===null){
+          if(!fotos.every(function(m){return m.complete})&&ahora-pedido<1500){raf=requestAnimationFrame(paso);return}
+          inicio=ahora;
+        }
+        t=Math.min((ahora-inicio)/1000,DUR);
+        for(var i=Math.min(N-1,Math.floor(t/DUR*N));i>=0;i--)if(pintar(i))break;
         if(t>=DUR){corre=false;emitir('ended');return}
         raf=requestAnimationFrame(paso);
       }
